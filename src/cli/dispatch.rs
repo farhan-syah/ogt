@@ -27,7 +27,7 @@ use crate::hook;
 use crate::init;
 use crate::report;
 use crate::runner::{basename, run_with};
-use crate::targets::TARGETS;
+use crate::targets::{TARGETS, bypasses_fold};
 use crate::track::TrackConfig;
 
 use super::help::{help_text, version};
@@ -126,7 +126,7 @@ pub fn main_with(
         cmd.env("PATH", reduced);
     }
 
-    if is_fold_target(&program) {
+    if is_fold_target(&program) && !bypasses_fold(&program, forwarded) {
         dispatch_target(
             cmd,
             &program,
